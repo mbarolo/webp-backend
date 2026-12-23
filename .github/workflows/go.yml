@@ -40,7 +40,7 @@ jobs:
       - name: Build & publish
         shell: bash
         run: |
-          image_ref=$(ko build ./cmd/api \
+          image_ref=$(ko build . \
             --bare \
             --tags "${{ github.sha }},${{ github.ref_name }}" \
             --image-refs=api-image-refs.txt)
