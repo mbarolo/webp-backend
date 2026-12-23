@@ -9,6 +9,7 @@ import (
 	"github.com/mbarolo/webp_backend/models"
 )
 
+// comment
 func GetCurrentUser(r *http.Request) (*models.User, error) {
 	// Se obtienen los claims del token
 	claims, ok := r.Context().Value("claims").(*middleware.Claims)
