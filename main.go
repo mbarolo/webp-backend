@@ -8,7 +8,6 @@ import (
 	"github.com/gin-gonic/gin"
 	httpSwagger "github.com/swaggo/http-swagger"
 
-	"github.com/mbarolo/webp_backend/config"
 	_ "github.com/mbarolo/webp_backend/docs"
 	"github.com/mbarolo/webp_backend/routes"
 	"github.com/mbarolo/webp_backend/utils"
@@ -17,15 +16,13 @@ import (
 func main() {
 
 	// se cargan las variables de entorno
-	
+
 	utils.LoadEnv()
 
 	// logging
 	log.SetFlags(log.LstdFlags | log.Lmicroseconds)
 	log.Println("Start test_back")
 	log.Printf("serverUp, %s", os.Getenv("ADDR"))
-
-	defer config.CloseDB()
 
 	app := gin.Default()
 	app.GET("/swagger/*any", gin.WrapH(httpSwagger.Handler(

@@ -7,6 +7,5 @@ import (
 func InitRoutes(r *gin.Engine) {
 	api := r.Group("/api/v1")
 
-	InitUserRoutes(api)
 	InitWebsocketRoutes(api)
 }

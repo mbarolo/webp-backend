@@ -1,12 +1,5 @@
-//package services
+package services
 
-//import (
-//	"github.com/mbarolo/webp_backend/config"
-//	"github.com/mbarolo/webp_backend/repository"
-//)
+import "errors"
 
-// var sqliteConnection = config.NewSQLiteConnection()
-
-// var (
-//	userRepo = repository.NewUserRepository(sqliteConnection.DB)
-//)
+var ErrDatabaseDisabled = errors.New("SQLite está deshabilitado temporalmente")
