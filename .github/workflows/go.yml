@@ -1,0 +1,56 @@
+name: Go
+
+on:
+  push:
+    branches: [ "dev", "test", "main" ]
+  pull_request:
+    branches: [ "dev", "test", "main" ]
+
+jobs:
+  test:
+    runs-on: runner-back
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v4
+        with:
+          go-version-file: go.mod
+      - run: go test -v ./...
+      - run: go build -v ./...
+        
+  publish:
+    needs: test
+    if: github.event_name == 'push'
+    permissions: 
+      contents: read
+      packages: write
+    runs-on: runner-back
+    environment: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v4
+        with:
+          go-version-file: go.mod
+
+      - name: Ko setup
+        uses: ko-build/setup-ko@v0.10
+        with:
+          version: v0.19.1
+          use-sudo: true
+          
+      - name: Build & publish
+        shell: bash
+        run: |
+          image_ref=$(ko build ./cmd/api \
+            --bare \
+            --tags "${{ github.sha }},${{ github.ref_name }}" \
+            --image-refs=api-image-refs.txt)
+
+      - name: Image reference
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-image-reference
+          path: |
+            api-image.txt
+            api-image-refs.txt
+          if-no-files-found: error
+        
