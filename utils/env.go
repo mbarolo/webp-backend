@@ -10,7 +10,7 @@ import (
 
 // checkVars: Función que revisa si falta alguna variable de entorno necesaria en el archivo .env
 func checkVars() []string {
-	vars := []string{"ADDR", "JWT_SECRET", "ADMIN_CREDENTIALS"}
+	vars := []string{"ADDR"}
 	missing := []string{}
 	for _, v := range vars {
 		_, set := os.LookupEnv(v)
