@@ -5,8 +5,8 @@ import (
 	"github.com/mbarolo/webp_backend/repository"
 )
 
-var sqliteConnection = config.NewSQLiteConnection()
+// var sqliteConnection = config.NewSQLiteConnection()
 
-var (
-	userRepo = repository.NewUserRepository(sqliteConnection.DB)
-)
+// var (
+//	userRepo = repository.NewUserRepository(sqliteConnection.DB)
+//)
