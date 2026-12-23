@@ -2,9 +2,9 @@ name: Go
 
 on:
   push:
-    branches: [ "dev", "test", "main" ]
+    branches: [ "develop", "test", "main" ]
   pull_request:
-    branches: [ "dev", "test", "main" ]
+    branches: [ "develop", "test", "main" ]
 
 jobs:
   test:
