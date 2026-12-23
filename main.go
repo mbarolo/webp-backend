@@ -17,6 +17,7 @@ import (
 func main() {
 
 	// se cargan las variables de entorno
+	
 	utils.LoadEnv()
 
 	// logging
