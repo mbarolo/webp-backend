@@ -1,9 +1,9 @@
-package services
+//package services
 
-import (
-	"github.com/mbarolo/webp_backend/config"
-	"github.com/mbarolo/webp_backend/repository"
-)
+//import (
+//	"github.com/mbarolo/webp_backend/config"
+//	"github.com/mbarolo/webp_backend/repository"
+//)
 
 // var sqliteConnection = config.NewSQLiteConnection()
 
